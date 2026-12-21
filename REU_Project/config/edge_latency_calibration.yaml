@@ -1,0 +1,46 @@
+calibrated_at: 2026-10-01
+method: "Median of four warm multipart POST /predict round trips measured from CoreEdge per service"
+payload_bytes: 38494
+payload_mb: 0.03671073913574219
+latency_metric: "HTTP request start to full response; includes upload, inference and return"
+edge:
+  edge1:
+    latency_ms: 128.11
+    warm_samples: 4
+    first_request_after_initial_warmup_ms: 74.81
+  edge2:
+    latency_ms: 133.09
+    warm_samples: 4
+    first_request_after_initial_warmup_ms: 118.20
+  edge3:
+    latency_ms: 149.87
+    warm_samples: 4
+    first_request_after_initial_warmup_ms: 389.75
+  edge4:
+    latency_ms: 183.51
+    warm_samples: 4
+    first_request_after_initial_warmup_ms: 174.39
+  edge5:
+    latency_ms: 142.68
+    warm_samples: 4
+    first_request_after_initial_warmup_ms: 321.92
+  edge6:
+    latency_ms: 167.57
+    warm_samples: 4
+    first_request_after_initial_warmup_ms: 359.02
+  edge7:
+    latency_ms: 207.01
+    warm_samples: 4
+    first_request_after_initial_warmup_ms: 171.04
+  edge8:
+    latency_ms: 155.99
+    warm_samples: 4
+    first_request_after_initial_warmup_ms: 249.59
+  edge9:
+    latency_ms: 125.71
+    warm_samples: 4
+    first_request_after_initial_warmup_ms: 272.86
+  edge10:
+    latency_ms: 165.13
+    warm_samples: 4
+    first_request_after_initial_warmup_ms: 138.23

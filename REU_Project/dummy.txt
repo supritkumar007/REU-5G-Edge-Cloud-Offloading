@@ -1,0 +1,310 @@
+HOST Machine Details:
+
+~/Desktop/srsRAN_Project saaa/build/apps/gnb
+gnb_rf_b200_tdd_n78_20mhz.yml -
+cu_cp:
+  amf:
+    addr: 172.16.23.129
+    port: 38412
+    bind_addr: 172.16.23.1
+
+ru_sdr:
+  device_driver: uhd
+  device_args: type=b200
+  srate: 23.04
+  otw_format: sc12
+  tx_gain: 75
+  rx_gain: 70
+
+cell_cfg:
+  dl_arfcn: 632628
+  band: 78
+  channel_bandwidth_MHz: 20
+  common_scs: 30
+  pci: 1
+  tac: 7
+  plmn: "99970"
+
+log:
+  filename: /tmp/gnb.log
+  all_level: info
+
+--------------------------------------------------------------------------
+host machines ip details-
+ip a
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host 
+       valid_lft forever preferred_lft forever
+2: enp1s0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
+    link/ether 00:e0:21:4d:ba:f0 brd ff:ff:ff:ff:ff:ff
+    inet 192.168.61.6/24 brd 192.168.61.255 scope global noprefixroute enp1s0
+       valid_lft forever preferred_lft forever
+3: wlp2s0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default qlen 1000
+    link/ether 20:79:18:c0:aa:62 brd ff:ff:ff:ff:ff:ff
+    inet 10.1.12.33/19 brd 10.1.31.255 scope global dynamic noprefixroute wlp2s0
+       valid_lft 8242sec preferred_lft 8242sec
+    inet6 fe80::51e1:9dfd:653a:7786/64 scope link noprefixroute 
+       valid_lft forever preferred_lft forever
+4: ogstun: <POINTOPOINT,MULTICAST,NOARP,UP,LOWER_UP> mtu 1400 qdisc fq_codel state UP group default qlen 500
+    link/none 
+    inet 10.45.0.1/16 brd 10.45.255.255 scope global ogstun
+       valid_lft forever preferred_lft forever
+    inet6 2001:db8:cafe::1/48 scope global 
+       valid_lft forever preferred_lft forever
+    inet6 fe80::bde1:186e:8e2:70ce/64 scope link stable-privacy 
+       valid_lft forever preferred_lft forever
+5: br-3188ba03139f: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1400 qdisc noqueue state DOWN group default 
+    link/ether ee:80:54:84:8b:a6 brd ff:ff:ff:ff:ff:ff
+    inet 192.168.49.1/24 brd 192.168.49.255 scope global br-3188ba03139f
+       valid_lft forever preferred_lft forever
+6: docker0: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1400 qdisc noqueue state DOWN group default 
+    link/ether 4a:fa:49:8e:39:e6 brd ff:ff:ff:ff:ff:ff
+    inet 172.17.0.1/16 brd 172.17.255.255 scope global docker0
+       valid_lft forever preferred_lft forever
+7: vmnet1: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UNKNOWN group default qlen 1000
+    link/ether 00:50:56:c0:00:01 brd ff:ff:ff:ff:ff:ff
+    inet 172.16.119.1/24 brd 172.16.119.255 scope global vmnet1
+       valid_lft forever preferred_lft forever
+    inet6 fe80::250:56ff:fec0:1/64 scope link 
+       valid_lft forever preferred_lft forever
+8: vmnet2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UNKNOWN group default qlen 1000
+    link/ether 00:50:56:c0:00:02 brd ff:ff:ff:ff:ff:ff
+    inet 10.10.10.1/24 brd 10.10.10.255 scope global vmnet2
+       valid_lft forever preferred_lft forever
+    inet6 fe80::250:56ff:fec0:2/64 scope link 
+       valid_lft forever preferred_lft forever
+9: vmnet8: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UNKNOWN group default qlen 1000
+    link/ether 00:50:56:c0:00:08 brd ff:ff:ff:ff:ff:ff
+    inet 172.16.23.1/24 brd 172.16.23.255 scope global vmnet8
+       valid_lft forever preferred_lft forever
+    inet6 fe80::250:56ff:fec0:8/64 scope link 
+       valid_lft forever preferred_lft forever
+cloud5@cloud5:~$ 
+
+====================================================================================================
+EDGECORE VM details:
+
+In /etc/open5gs we have open5gs 
+
+few of its file contents-
+amf.yaml -
+logger:
+  file:
+    path: /var/log/open5gs/amf.log
+  level: debug
+    
+
+global:
+  max:
+    ue: 1024
+
+amf:
+  sbi:
+    server:
+      - address: 172.16.23.129
+        port: 7777
+    client:
+      scp:
+        - uri: http://127.0.0.200:7777
+
+  ngap:
+    server:
+      - address: 172.16.23.129
+        port: 38412
+
+  metrics:
+    server:
+      - address: 172.16.23.129
+        port: 9090
+
+  guami:
+    - plmn_id:
+        mcc: 999
+        mnc: 70
+      amf_id:
+        region: 2
+        set: 1
+
+  tai:
+    - plmn_id:
+        mcc: 999
+        mnc: 70
+      tac: 7
+
+  plmn_support:
+    - plmn_id:
+        mcc: 999
+        mnc: 70
+      s_nssai:
+        - sst: 1
+
+  security:
+    integrity_order: [NIA2, NIA1, NIA0]
+    ciphering_order: [NEA0, NEA1, NEA2]
+
+  network_name:
+    full: Open5GS
+    short: OGS
+
+  amf_name: open5gs-amf0
+
+  time:
+    t3512:
+      value: 540
+    t3522:
+      value: 6
+    t3550:
+      value: 6
+    t3560:
+      value: 6
+    t3565:
+      value: 6
+
+upf.yaml -
+logger:
+  file:
+    path: /var/log/open5gs/upf.log
+#  level: info
+
+global:
+  max:
+    ue: 1024
+
+upf:
+  pfcp:
+    server:
+      - address: 127.0.0.7
+
+  gtpu:
+    server:
+      - address: 172.16.23.129
+
+  session:
+    - subnet: 10.45.0.0/16
+      gateway: 10.45.0.1
+    - subnet: 2001:db8:cafe::/48
+      gateway: 2001:db8:cafe::1
+
+  metrics:
+    server:
+      - address: 127.0.0.7
+        port: 9090
+        
+
+smf.yaml -
+logger:
+  file:
+    path: /var/log/open5gs/smf.log
+
+global:
+  max:
+    ue: 1024
+
+smf:
+  sbi:
+    server:
+      - address: 127.0.0.4
+        port: 7777
+    client:
+      scp:
+        - uri: http://127.0.0.200:7777
+
+  pfcp:
+    server:
+      - address: 127.0.0.4
+    client:
+      upf:
+        - address: 127.0.0.7
+
+  gtpc:
+    server:
+      - address: 127.0.0.4
+
+  gtpu:
+    server:
+      - address: 127.0.0.4
+
+  metrics:
+    server:
+      - address: 127.0.0.4
+        port: 9090
+
+  session:
+    - subnet: 10.45.0.0/16
+      gateway: 10.45.0.1
+    - subnet: 2001:db8:cafe::/48
+      gateway: 2001:db8:cafe::1
+
+  dns:
+    - 8.8.8.8
+    - 8.8.4.4
+    - 2001:4860:4860::8888
+    - 2001:4860:4860::8844
+
+  mtu: 1400
+
+  freeDiameter: /etc/freeDiameter/smf.conf
+
+nrf.yaml -
+logger:
+  file:
+    path: /var/log/open5gs/nrf.log
+#  level: info   # fatal|error|warn|info(default)|debug|trace
+
+global:
+  max:
+    ue: 1024  # The number of UE can be increased depending on memory size.
+#    peer: 64
+
+nrf:
+  serving:  # 5G roaming requires PLMN in NRF
+    - plmn_id:
+        mcc: 999
+        mnc: 70
+  sbi:
+    server:
+      - address: 127.0.0.10
+        port: 7777
+        
+--------------------------------------------------------------------------------
+CLOUD5 VM details:
+
+ip a
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host 
+       valid_lft forever preferred_lft forever
+2: ens33: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
+    link/ether 00:0c:29:05:90:77 brd ff:ff:ff:ff:ff:ff
+    altname enp2s1
+    inet 172.16.23.142/24 brd 172.16.23.255 scope global dynamic noprefixroute ens33
+       valid_lft 1034sec preferred_lft 1034sec
+3: ovs-system: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default qlen 1000
+    link/ether d2:d2:19:7d:80:26 brd ff:ff:ff:ff:ff:ff
+4: br-ex: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default qlen 1000
+    link/ether f2:bc:b9:61:f0:4f brd ff:ff:ff:ff:ff:ff
+5: br-int: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default qlen 1000
+    link/ether 76:da:f0:aa:ea:77 brd ff:ff:ff:ff:ff:ff
+6: virbr0: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 qdisc noqueue state DOWN group default qlen 1000
+    link/ether 52:54:00:87:95:56 brd ff:ff:ff:ff:ff:ff
+7: docker0: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 qdisc noqueue state DOWN group default 
+    link/ether 72:a8:55:20:ae:e9 brd ff:ff:ff:ff:ff:ff
+8: veth9afa199@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default 
+    link/ether 36:87:8d:5d:90:c8 brd ff:ff:ff:ff:ff:ff link-netnsid 0
+    inet6 fe80::3487:8dff:fe5d:90c8/64 scope link 
+       valid_lft forever preferred_lft forever
+9: veth429934e@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default 
+    link/ether 82:e6:fe:52:ac:4e brd ff:ff:ff:ff:ff:ff link-netnsid 1
+    inet6 fe80::80e6:feff:fe52:ac4e/64 scope link 
+       valid_lft forever preferred_lft forever
+
+and one storage container and an cloud node for computation
+cloud5@cloud5-virtual-machine:~/Desktop/REU_Cloud$ docker ps
+CONTAINER ID   IMAGE                         COMMAND                  CREATED         STATUS       PORTS                                         NAMES
+5b60096a3340   supritkumar17/cloud-node:v1   "uvicorn server:app …"   4 weeks ago     Up 2 weeks   0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp   cloud-node
+48a9ae4ed49d   cloud-storage                 "docker-entrypoint.s…"   10 months ago   Up 2 weeks   0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp   cloud-storage

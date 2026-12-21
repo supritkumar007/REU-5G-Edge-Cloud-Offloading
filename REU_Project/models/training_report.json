@@ -1,0 +1,149 @@
+{
+  "data_source": "live_edge_metrics_endpoints",
+  "corpus": "/home/coreedge/Desktop/REU_Project/data/telemetry/edge_history.json",
+  "task_profile": {
+    "data_mb": 0.03671073913574219,
+    "task_flops": 120000000.0,
+    "deadline_ms": 1000.0
+  },
+  "gru": {
+    "validation_raw_gru": {
+      "MSE": 0.006378570105880499,
+      "MAE": 0.03360217064619064,
+      "RMSE": 0.07986595085441918
+    },
+    "validation_blended": {
+      "MSE": 0.00637830002233386,
+      "MAE": 0.03351927921175957,
+      "RMSE": 0.07986425998113211
+    },
+    "persistence_baseline_validation": {
+      "MSE": 0.008361156098544598,
+      "MAE": 0.035511549562215805,
+      "RMSE": 0.09143935749197168
+    },
+    "test_raw_gru": {
+      "MSE": 0.006481091026216745,
+      "MAE": 0.0415363535284996,
+      "RMSE": 0.08050522359584343
+    },
+    "test_blended": {
+      "MSE": 0.0064800032414495945,
+      "MAE": 0.04134579375386238,
+      "RMSE": 0.08049846732360558
+    },
+    "persistence_baseline_test": {
+      "MSE": 0.004774254746735096,
+      "MAE": 0.03816046938300133,
+      "RMSE": 0.06909598213163408
+    },
+    "blend_weights_by_feature": {
+      "utilization": 1.0,
+      "memory_utilization": 0.0,
+      "queue": 0.0,
+      "bandwidth_mbps": 1.0,
+      "resource_state": 1.0,
+      "workload_state": 0.0
+    },
+    "validation_normalized_mse": 2.7410058975219727,
+    "samples": {
+      "total": 490,
+      "train": 343,
+      "validation": 73,
+      "test": 74
+    },
+    "epochs_completed": 45,
+    "data_source": "live_edge_metrics_endpoints",
+    "feature_names": [
+      "utilization",
+      "memory_utilization",
+      "queue",
+      "bandwidth_mbps",
+      "resource_state",
+      "workload_state"
+    ],
+    "trained_at_unix": 1790846372.112121
+  },
+  "gat": {
+    "test_MSE": 0.004612917546182871,
+    "test_MAE": 0.056090280413627625,
+    "test_RMSE": 0.06791846454143524,
+    "top1_agreement": 0.4444444444444444,
+    "mean_ranking_regret": 0.00577418671713935,
+    "mean_spearman_proxy": 0.40471380471380464,
+    "validation_MSE": 0.004549711477011442,
+    "snapshots": {
+      "total": 59,
+      "train": 41,
+      "validation": 9,
+      "test": 9
+    },
+    "epochs_completed": 51,
+    "target_definition": "measured current-state suitability proxy: weighted CPU, memory, queue, RTT and resource utilization",
+    "topology_definition": "measured RTT two-nearest-neighbor adjacency with self-loops",
+    "trained_at_unix": 1790846375.051908
+  },
+  "ppo": {
+    "mean_cost": {
+      "ppo": 0.23371764322121938,
+      "oracle": 0.23371764322121938,
+      "min_queue": 0.25688894689083097,
+      "random": 0.28021746973196665
+    },
+    "mean_regret": {
+      "ppo": 0.0,
+      "oracle": 0.0,
+      "min_queue": 0.023171303669611613,
+      "random": 0.04649982651074727
+    },
+    "oracle_ratio": {
+      "ppo": 1.0,
+      "min_queue": 0.9095618898138492,
+      "random": 0.8429009835723501
+    },
+    "deadline_miss_rate": {
+      "ppo": 0.0,
+      "oracle": 0.0,
+      "min_queue": 0.0,
+      "random": 0.0
+    },
+    "action_distribution": {
+      "ppo": {
+        "edge9": 15
+      },
+      "oracle": {
+        "edge9": 15
+      },
+      "min_queue": {
+        "edge1": 15
+      },
+      "random": {
+        "edge9": 2,
+        "edge2": 1,
+        "edge6": 1,
+        "edge5": 1,
+        "edge4": 3,
+        "edge3": 1,
+        "edge7": 2,
+        "edge10": 2,
+        "edge8": 2
+      }
+    },
+    "ppo_inference_mean_ms": 0.17857907029489675,
+    "evaluation_samples": 15,
+    "random_seed": 32,
+    "unavailable_baselines": {
+      "max_capacity": "compute-capacity telemetry is not exposed by current Edge /metrics endpoints"
+    },
+    "baseline_caveats": {
+      "min_queue": "queue was constant across feasible nodes in these measurements"
+    },
+    "training_snapshots": 35,
+    "chronological_test_snapshots": 15,
+    "timesteps": 5000,
+    "objective": "measured Edge inference latency plus CPU/memory resource-utilization proxy and GAT-suitability penalty",
+    "energy_metric": "resource-utilization proxy; no joule/power meter is exposed by current testbed APIs",
+    "trained_at_unix": 1790846379.2404537
+  },
+  "caveat": "Metrics are preliminary, workload-specific, and based on the collected passive window. Collect longer varied-load telemetry and repeat held-out evaluations before claiming system improvements."
+}

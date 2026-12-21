@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cloud-node
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cloud-node
+  template:
+    metadata:
+      labels:
+        app: cloud-node
+    spec:
+      containers:
+      - name: cloud
+        image: supritkumar17/cloud-node:v1
+        ports:
+        - containerPort: 8000
+        env:
+        - name: REMOTE_SERVER_URL
+          value: "http://172.16.23.128:8080/data"
+

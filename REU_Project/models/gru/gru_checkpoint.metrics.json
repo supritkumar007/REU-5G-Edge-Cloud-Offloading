@@ -1,0 +1,58 @@
+{
+  "validation_raw_gru": {
+    "MSE": 0.006378570105880499,
+    "MAE": 0.03360217064619064,
+    "RMSE": 0.07986595085441918
+  },
+  "validation_blended": {
+    "MSE": 0.00637830002233386,
+    "MAE": 0.03351927921175957,
+    "RMSE": 0.07986425998113211
+  },
+  "persistence_baseline_validation": {
+    "MSE": 0.008361156098544598,
+    "MAE": 0.035511549562215805,
+    "RMSE": 0.09143935749197168
+  },
+  "test_raw_gru": {
+    "MSE": 0.006481091026216745,
+    "MAE": 0.0415363535284996,
+    "RMSE": 0.08050522359584343
+  },
+  "test_blended": {
+    "MSE": 0.0064800032414495945,
+    "MAE": 0.04134579375386238,
+    "RMSE": 0.08049846732360558
+  },
+  "persistence_baseline_test": {
+    "MSE": 0.004774254746735096,
+    "MAE": 0.03816046938300133,
+    "RMSE": 0.06909598213163408
+  },
+  "blend_weights_by_feature": {
+    "utilization": 1.0,
+    "memory_utilization": 0.0,
+    "queue": 0.0,
+    "bandwidth_mbps": 1.0,
+    "resource_state": 1.0,
+    "workload_state": 0.0
+  },
+  "validation_normalized_mse": 2.7410058975219727,
+  "samples": {
+    "total": 490,
+    "train": 343,
+    "validation": 73,
+    "test": 74
+  },
+  "epochs_completed": 45,
+  "data_source": "live_edge_metrics_endpoints",
+  "feature_names": [
+    "utilization",
+    "memory_utilization",
+    "queue",
+    "bandwidth_mbps",
+    "resource_state",
+    "workload_state"
+  ],
+  "trained_at_unix": 1790846372.112121
+}

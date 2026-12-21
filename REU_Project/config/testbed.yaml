@@ -1,0 +1,56 @@
+execution_mode: testbed
+
+edge:
+  - id: edge1
+    base_url: http://172.16.23.129:30081
+  - id: edge2
+    base_url: http://172.16.23.129:30082
+  - id: edge3
+    base_url: http://172.16.23.129:30083
+  - id: edge4
+    base_url: http://172.16.23.129:30085
+  - id: edge5
+    base_url: http://172.16.23.129:30086
+  - id: edge6
+    base_url: http://172.16.23.129:30087
+  - id: edge7
+    base_url: http://172.16.23.129:30088
+  - id: edge8
+    base_url: http://172.16.23.129:30089
+  - id: edge9
+    base_url: http://172.16.23.129:30090
+  - id: edge10
+    base_url: http://172.16.23.129:30091
+
+scheduler:
+  host: 172.16.23.129
+  port: 30084
+
+edge_latency_calibration: config/edge_latency_calibration.yaml
+
+ran:
+  id: open5gs-amf
+  metrics_url: http://172.16.23.129:9090/metrics
+  metrics_source: open5gs_amf_prometheus
+  radio_metrics: unavailable_from_supplied_gnb_configuration
+
+cloud:
+  id: cloud5
+  base_url: http://172.16.23.142:8000
+  gateway: 172.16.23.2
+  metrics_path: /metrics
+  status_path: /status
+  predict_path: /predict
+  storage_url: http://172.16.23.142:8080/data
+  calibrated_inference_latency_ms: 69.0
+  calibration_payload_mb: 0.03671073913574219
+  calibration_source: "single measured CoreEdge multipart /predict request on 2026-09-30; refresh with repeated measurements"
+
+timeouts:
+  metrics_seconds: 2.0
+  execution_seconds: 30.0
+
+model_paths:
+  gru: models/gru/gru_checkpoint.pt
+  gat: models/gat/gat_checkpoint.pt
+  ppo: models/ppo/ppo_policy.zip

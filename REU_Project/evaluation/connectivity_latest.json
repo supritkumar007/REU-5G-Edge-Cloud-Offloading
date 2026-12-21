@@ -1,0 +1,129 @@
+{
+  "timestamp": 1793355417.141778,
+  "edge": [
+    {
+      "id": "edge1",
+      "base_url": "http://172.16.23.129:30081",
+      "/health": {
+        "status_code": 200,
+        "rtt_ms": 3.6140890006208792
+      },
+      "/metrics": {
+        "status_code": 200,
+        "rtt_ms": 2.6170620003540535
+      }
+    },
+    {
+      "id": "edge2",
+      "base_url": "http://172.16.23.129:30082",
+      "/health": {
+        "status_code": 200,
+        "rtt_ms": 2.167826001823414
+      },
+      "/metrics": {
+        "status_code": 200,
+        "rtt_ms": 1.7751560008036904
+      }
+    },
+    {
+      "id": "edge3",
+      "base_url": "http://172.16.23.129:30083",
+      "/health": {
+        "status_code": 200,
+        "rtt_ms": 2.0081200018466916
+      },
+      "/metrics": {
+        "status_code": 200,
+        "rtt_ms": 1.5950120032357518
+      }
+    },
+    {
+      "id": "edge4",
+      "base_url": "http://172.16.23.129:30085",
+      "/health": {
+        "status_code": 200,
+        "rtt_ms": 1.856462000432657
+      },
+      "/metrics": {
+        "status_code": 200,
+        "rtt_ms": 1.7725279976730235
+      }
+    },
+    {
+      "id": "edge5",
+      "base_url": "http://172.16.23.129:30086",
+      "/health": {
+        "status_code": 200,
+        "rtt_ms": 2.235087002190994
+      },
+      "/metrics": {
+        "status_code": 200,
+        "rtt_ms": 2.165818998037139
+      }
+    },
+    {
+      "id": "edge6",
+      "base_url": "http://172.16.23.129:30087",
+      "/health": {
+        "status_code": 200,
+        "rtt_ms": 2.1122299986018334
+      },
+      "/metrics": {
+        "status_code": 200,
+        "rtt_ms": 1.730177998979343
+      }
+    },
+    {
+      "id": "edge7",
+      "base_url": "http://172.16.23.129:30088",
+      "/health": {
+        "status_code": 200,
+        "rtt_ms": 1.5725030025350861
+      },
+      "/metrics": {
+        "status_code": 200,
+        "rtt_ms": 1.4952320016163867
+      }
+    },
+    {
+      "id": "edge8",
+      "base_url": "http://172.16.23.129:30089",
+      "/health": {
+        "status_code": 200,
+        "rtt_ms": 5.468093000672525
+      },
+      "/metrics": {
+        "status_code": 200,
+        "rtt_ms": 4.277392999938456
+      }
+    },
+    {
+      "id": "edge9",
+      "base_url": "http://172.16.23.129:30090",
+      "/health": {
+        "status_code": 200,
+        "rtt_ms": 2.4450149976473767
+      },
+      "/metrics": {
+        "status_code": 200,
+        "rtt_ms": 1.613657997950213
+      }
+    },
+    {
+      "id": "edge10",
+      "base_url": "http://172.16.23.129:30091",
+      "/health": {
+        "status_code": 200,
+        "rtt_ms": 2.1437570030684583
+      },
+      "/metrics": {
+        "status_code": 200,
+        "rtt_ms": 2.804834999551531
+      }
+    }
+  ],
+  "cloud": {
+    "status_code": 200,
+    "base_url": "http://172.16.23.142:8000"
+  }
+}

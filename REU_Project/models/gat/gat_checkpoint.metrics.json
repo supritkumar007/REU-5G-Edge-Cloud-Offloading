@@ -1,0 +1,19 @@
+{
+  "test_MSE": 0.004612917546182871,
+  "test_MAE": 0.056090280413627625,
+  "test_RMSE": 0.06791846454143524,
+  "top1_agreement": 0.4444444444444444,
+  "mean_ranking_regret": 0.00577418671713935,
+  "mean_spearman_proxy": 0.40471380471380464,
+  "validation_MSE": 0.004549711477011442,
+  "snapshots": {
+    "total": 59,
+    "train": 41,
+    "validation": 9,
+    "test": 9
+  },
+  "epochs_completed": 51,
+  "target_definition": "measured current-state suitability proxy: weighted CPU, memory, queue, RTT and resource utilization",
+  "topology_definition": "measured RTT two-nearest-neighbor adjacency with self-loops",
+  "trained_at_unix": 1790846375.051908
+}

@@ -1,0 +1,125 @@
+CLOUD NODE DEPLOYMENT AND DOCKER DETAILS
+Checked: 2026-09-30
+
+1. KUBERNETES DEPLOYMENT FILE
+File: cloud-node-deployment.yaml
+
+Exact contents:
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cloud-node
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cloud-node
+  template:
+    metadata:
+      labels:
+        app: cloud-node
+    spec:
+      containers:
+      - name: cloud
+        image: supritkumar17/cloud-node:v1
+        ports:
+        - containerPort: 8000
+        env:
+        - name: REMOTE_SERVER_URL
+          value: "http://172.16.23.128:8080/data"
+
+What this config means:
+- If applied to a configured Kubernetes cluster, requests one pod running a container named "cloud".
+- The container image is supritkumar17/cloud-node:v1.
+- The container listens on port 8000.
+- It sets REMOTE_SERVER_URL to http://172.16.23.128:8080/data.
+- No username, password, token, Kubernetes Secret, or imagePullSecret is specified in this manifest.
+
+2. KUBERNETES SERVICE FILE
+File: cloud-node-service.yaml
+
+Exact contents:
+apiVersion: v1
+kind: Service
+metadata:
+  name: cloud-service
+spec:
+  type: NodePort
+  selector:
+    app: cloud-node
+  ports:
+  - port: 8000
+    targetPort: 8000
+    nodePort: 30100
+
+What this config means:
+- Creates a service named "cloud-service" selecting pods labeled app=cloud-node.
+- Forwards service port 8000 to pod port 8000.
+- Requests NodePort 30100, normally reachable as NODE_IP:30100 when a Kubernetes cluster and its networking are active.
+
+3. DOCKER STATUS
+- Docker daemon is running and responded to docker info.
+- Docker Engine version: 29.8.1.
+- Docker host name: cloud5-virtual-machine.
+- Docker host OS reported by Docker: Ubuntu 22.04.5 LTS.
+- Two containers are currently running: cloud-node and cloud-storage.
+- Three older containers are stopped; their restart policy is "no".
+
+Running containers:
+- cloud-node: image supritkumar17/cloud-node:v1; running with host port 8000 mapped to container port 8000 on all interfaces (0.0.0.0 and ::).
+- cloud-storage: image cloud-storage; running with host port 8080 mapped to container port 8080 on all interfaces (0.0.0.0 and ::).
+
+Stopped containers:
+- fastapi-app: image amogh0709/fastapi-application:v5; exited with status 0. No host port mapping shown.
+- cloud-node1: image manojpandekamat/fastapi-application; exited with status 255. Previously published host port 8000 to container port 8000 on all interfaces (0.0.0.0 and ::).
+- practical_haslett: image hello-world; exited with status 0.
+
+The two running services are reachable on the host at ports 8000 and 8080. The stopped containers have no active container IP addresses.
+
+4. LOCAL DOCKER IMAGES
+- supritkumar17/cloud-node:v1 and amogh0709/fastapi-application:v5 share image ID sha256:b320ac98a33ffce98d2e595b25ca867aaf75d746ef120c8127310d30c9769d1b; 2.53 GB.
+- cloud-storage:latest - image ID sha256:35ff64bc7879300039deae436710afd359a2325ea2911016e1c5bc005faa332d; 188 MB.
+- hello-world:latest - image ID sha256:f7931603f70e13dbd844253370742c4fc4202d290c80442b2e68706d8f33ce26; 25.9 kB.
+- manojpandekamat/fastapi-application:latest - image ID sha256:94c67e83c52b1a165ac295bf8529ec222328b3ca5b8a3d869093d220dc605962; 3.16 GB.
+
+Image caveat:
+- The new name is a local tag for the existing v5 image; the image contents were not rebuilt.
+- The image was successfully pushed to Docker Hub as supritkumar17/cloud-node:v1.
+- Push digest: sha256:b320ac98a33ffce98d2e595b25ca867aaf75d746ef120c8127310d30c9769d1b.
+
+5. IP ADDRESSES AND NETWORK
+- Active host interface ens33: 172.16.23.128/24. This matches the host address embedded in REMOTE_SERVER_URL.
+- Loopback: 127.0.0.1/8 and ::1/128.
+- Docker bridge: 172.17.0.1/16, but docker0 is DOWN.
+- Virtual bridge virbr0: 192.168.122.1/24, but it is DOWN.
+- No Kubernetes node, pod, or Service IP could be confirmed because no cluster context is configured.
+
+The configured NodePort endpoint 172.16.23.128:30100 is not active or verified; the service currently runs directly in Docker on host port 8000.
+
+6. CREDENTIALS AND APPLICATION SECURITY CONFIGURATION
+- No application username or password is present in the two Kubernetes YAML files or the inspected storage-app source.
+- The manifests do not reference Kubernetes Secrets or imagePullSecrets.
+- Therefore, no application credentials can be reported from this project configuration. Do not treat the endpoint URL or IP address as a credential.
+- Docker registry login credentials, if configured for the local OS account, are separate from the application and are not included in this report.
+
+7. LOCAL STORAGE APP DETAILS
+The workspace also contains storage-app, a separate Node.js upload server:
+- Dockerfile base image: node:16-alpine.
+- Uses Express and Multer; exposes port 8080.
+- Starts index.js with node.
+- index.js accepts POST /data with a multipart upload field named "file".
+- Uploaded files are saved under the app's uploads directory with a timestamp added to the filename.
+- The source code's server listens on port 8080.
+
+This local Node.js storage app is distinct from the FastAPI image named in the Kubernetes Deployment. The cloud-node container uses REMOTE_SERVER_URL=http://172.16.23.128:8080/data. The cloud-storage container is running, and a multipart image upload to POST /data returned HTTP 200 with "File received successfully.".
+
+8. KUBERNETES VERIFICATION LIMITATION
+kubectl is installed, but `kubectl config get-contexts` shows no configured contexts and `kubectl config current-context` reports that current-context is not set. Kubernetes commands therefore cannot reach an API server. No Kubernetes Deployment, pod, or NodePort is verified as running. The cloud-node and cloud-storage services are running as Docker containers instead.
+
+9. APPLICATION HEALTH AND CLASSIFICATION TEST
+- cloud-node responds on http://localhost:8000; its API documentation is available at http://localhost:8000/docs.
+- The API exposes GET /status, GET /model_info, POST /predict, and GET /metrics.
+- GET /model_info reports application=image_classification, model_name=cnn_model_converted, input_size=[32,32,3], and deadline_ms=1000.
+- GET /status returned a healthy response with current_requests=0 and queue_length=0.
+- POST /predict was tested with the workspace file plane.jpg and returned {"class":"airplane"}.
+- The classification endpoint and the storage upload endpoint were tested successfully. This verifies the running Docker services, not a Kubernetes pod.

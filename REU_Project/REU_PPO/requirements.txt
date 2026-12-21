@@ -1,0 +1,14 @@
+fastapi
+uvicorn
+torch
+numpy==1.26.4
+requests
+python-multipart
+pyomo
+highspy
+psutil
+PyYAML
+prometheus-client
+stable-baselines3
+sb3-contrib
+

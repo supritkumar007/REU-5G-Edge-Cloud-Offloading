@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: scheduler
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: scheduler
+  template:
+    metadata:
+      labels:
+        app: scheduler
+    spec:
+      containers:
+      - name: scheduler
+        image: supritkumar17/reu-decision-scheduler:1.3.1
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 5001
+        env:
+        - name: BACKEND_URLS
+          value: "http://172.16.23.129:30081,http://172.16.23.129:30082,http://172.16.23.129:30083,http://172.16.23.129:30085,http://172.16.23.129:30086,http://172.16.23.129:30087,http://172.16.23.129:30088,http://172.16.23.129:30089,http://172.16.23.129:30090,http://172.16.23.129:30091"
+        - name: REU_EXECUTION_MODE
+          value: "testbed"
+        - name: REU_TESTBED_CONFIG
+          value: "/app/config/testbed.yaml"
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 5001
+          initialDelaySeconds: 20
+          periodSeconds: 15
+          timeoutSeconds: 10
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 5001
+          initialDelaySeconds: 45
+          periodSeconds: 30
+          timeoutSeconds: 10
+
